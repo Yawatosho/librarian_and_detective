@@ -1,0 +1,86 @@
+@charset "UTF-8";
+/* 説明の末尾に、それぞれの設定画の入口を置く。 */
+.edition .together .voice {
+  min-width:0; display:flex; flex-direction:column; align-self:stretch; justify-content:center; align-items:flex-start;
+  padding-bottom:8px; --tone:#125e70; --edge:#b8d5d7;
+}
+.edition .together .detective { --tone:#91491d; --edge:#e8cbb2; }
+.edition .together .sheet-link {
+  display:inline-flex; align-items:center; justify-content:center; gap:7px; min-height:44px;
+  margin-top:13px; padding:5px 16px; border-radius:30px; background:#ffffff96;
+  color:var(--tone); border:1px solid var(--edge); text-decoration:none; line-height:1.4;
+  font-size:13px; font-weight:600; white-space:nowrap; transition:background .18s,border-color .18s;
+}
+.sheet-link svg { width:17px; height:17px; flex:none; }
+.edition .together .sheet-link:hover { background:white; border-color:currentColor; }
+
+.character-viewer {
+  --tone:var(--sea); --pale:#e9f3f3;
+  position:fixed; inset:0; margin:auto; padding:0; border:none; border-radius:17px;
+  width:min(1220px,calc(100vw - 40px),calc(150vh - 237px));
+  width:min(1220px,calc(100vw - 40px),max(320px,calc(150dvh - 237px)));
+  height:fit-content; max-height:calc(100vh - 28px); max-height:calc(100dvh - 28px); max-width:none;
+  background:#fffefa; color:var(--ink); overflow:hidden; box-shadow:0 18px 72px #0b212938;
+}
+.character-viewer[data-character="探偵さん"] { --tone:#884317; --pale:#fff0df; }
+.character-viewer[open] { display:flex; flex-direction:column; }
+.character-viewer::backdrop { background:#112327b8; }
+.character-viewer button {
+  appearance:none; padding:0; margin:0; border:0; background:none; color:inherit;
+  -webkit-tap-highlight-color:transparent; touch-action:manipulation;
+}
+.character-viewer :focus-visible { outline:2px solid var(--tone); outline-offset:-3px; }
+.character-viewer svg { width:20px; height:20px; flex:none; }
+.sheet-head,.sheet-bar {
+  display:flex; flex:none; justify-content:space-between; align-items:center;
+  padding:9px 15px 9px 22px; gap:8px; line-height:1.4;
+}
+.sheet-head { border-bottom:1px solid #e3eae5; }
+.sheet-title { font-size:21px; line-height:1.35; display:flex; align-items:center; gap:.6em; }
+.sheet-title::before {
+  content:""; background:var(--tone); display:inline-block; width:.55em; height:.87em;
+  clip-path:polygon(0 0,100% 0,100% 100%,50% 78%,0 100%); transform:rotate(6deg);
+}
+.character-viewer .sheet-close,.sheet-tools button {
+  display:grid; place-items:center; width:44px; height:44px; border-radius:50%; flex:none; color:var(--tone);
+}
+.character-viewer .sheet-close,.sheet-tools { background:var(--pale); }
+.sheet-stage {
+  min-height:0; overflow:auto; flex:0 1 auto; overscroll-behavior:contain; touch-action:pan-x pan-y pinch-zoom;
+  overflow-anchor:none; position:relative; background:white;
+}
+.character-viewer .sheet-picture {
+  display:block; width:100%; cursor:zoom-in; user-select:none; -webkit-user-select:none;
+  touch-action:pan-x pan-y pinch-zoom;
+}
+.character-viewer .sheet-picture.enlarged { cursor:zoom-out; }
+.character-viewer .sheet-picture.enlarged:active { cursor:grabbing; }
+.sheet-image { width:100%; height:auto; max-width:none; display:block; }
+.sheet-bar { border-top:1px solid #e3eae5; justify-content:center; padding-inline:10px; }
+
+.sheet-tools { display:flex; align-items:center; border-radius:30px; }
+.sheet-tools .sheet-scale { width:54px; font-size:14px; font-weight:700; font-variant-numeric:tabular-nums; }
+.sheet-tools button:disabled { opacity:.45; cursor:default; }
+@media (hover:hover) {
+  .sheet-tools button:enabled:hover,.character-viewer .sheet-close:hover { background:#19354013; }
+}
+@media (max-width:730px) {
+  .edition .together .voice { justify-content:flex-start; padding-bottom:0; align-items:center; }
+  .edition .together .voice p { padding-bottom:11px; }
+  .edition .together .sheet-link { margin-top:auto; padding:5px 12px; font-size:12px; gap:5px; }
+  .sheet-link svg { width:16px; height:16px; }
+  .character-viewer { width:calc(100vw - 12px); max-height:calc(100dvh - 12px); border-radius:12px; }
+  .sheet-title { font-size:17px; }
+  .sheet-head,.sheet-bar { padding:5px 8px 5px 14px; }
+  
+}
+@media (max-width:355px) {
+  .edition .together .sheet-link { padding:5px 8px; }
+  
+  .sheet-tools .sheet-scale { width:46px; font-size:13px; }
+}
+@media (max-height:500px) {
+  .character-viewer { width:min(calc(100vw - 12px),max(300px,calc(150dvh - 174px))); max-height:calc(100dvh - 8px); border-radius:10px; }
+  .sheet-head,.sheet-bar { padding:2px 7px 2px 12px; }
+  .sheet-title { font-size:16px; }
+}

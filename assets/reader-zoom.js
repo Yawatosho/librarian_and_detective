@@ -1,0 +1,50 @@
+(() => {
+  const link = document.querySelector('.zoom-handle');
+  const modal = document.querySelector('.zoom-reader');
+  if (!link || !modal || typeof modal.showModal !== 'function') return;
+  const small = '(max-width: 650px)';
+  const view = modal.querySelector('.zoom-stage');
+  const pic = view.querySelector('img');
+  const less = modal.querySelector('.zoom-less');
+  const more = modal.querySelector('.zoom-more');
+  const done = modal.querySelector('.zoom-close');
+  const output = modal.querySelector('output');
+  const levels = [1, 1.5, 2, 2.5];
+  let level = 0;
+  let source = null;
+  const update = () => {
+    view.style.setProperty('--zoom', String(levels[level]));
+    output.textContent = Math.round(levels[level] * 100) + '%';
+    less.disabled = level === 0;
+    more.disabled = level === levels.length - 1;
+  };
+  const change = (value) => {
+    if (value < 0 || value >= levels.length) return;
+    const x = (view.scrollLeft + view.clientWidth / 2) / pic.offsetWidth;
+    const y = (view.scrollTop + view.clientHeight / 2) / pic.offsetHeight;
+    level = value;
+    update();
+    view.scrollLeft = x * pic.offsetWidth - view.clientWidth / 2;
+    view.scrollTop = y * pic.offsetHeight - view.clientHeight / 2;
+    if (document.activeElement.disabled) view.focus({preventScroll: true});
+  };
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
+    const r = link.getBoundingClientRect();
+    const x = event.detail ? (event.clientX - r.left) / r.width : .7;
+    const y = event.detail ? (event.clientY - r.top) / r.height : 0;
+    event.preventDefault();
+    source = link;
+    if (!pic.hasAttribute('src')) pic.src = link.href;
+    level = matchMedia(small).matches ? 1 : 0;
+    modal.showModal();
+    update();
+    view.scrollLeft = x * pic.offsetWidth - view.clientWidth / 2;
+    view.scrollTop = y * pic.offsetHeight - view.clientHeight * .25;
+    view.focus({preventScroll: true});
+  });
+  less.addEventListener('click', () => change(level - 1));
+  more.addEventListener('click', () => change(level + 1));
+  done.addEventListener('click', () => modal.close());
+  modal.addEventListener('close', () => source?.focus({preventScroll: true}));
+})();
