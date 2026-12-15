@@ -40,7 +40,10 @@
   });
 
   for (const link of document.querySelectorAll('a[data-film]')) {
-    const id = new URL(link.href).searchParams.get('v');
+    const url = new URL(link.href);
+    if (url.origin !== 'https://www.youtube.com') continue;
+    const shorts = url.pathname.match(/^\/shorts\/([\w-]{11})\/?$/);
+    const id = shorts?.[1] ?? (url.pathname === '/watch' ? url.searchParams.get('v') : null);
     if (!/^[\w-]{11}$/.test(id || '')) continue;
     link.setAttribute('aria-haspopup','dialog');
     link.addEventListener('click', event => {
@@ -53,6 +56,7 @@
       player.referrerPolicy = 'strict-origin-when-cross-origin';
       player.allow = 'encrypted-media; picture-in-picture; fullscreen';
       player.allowFullscreen = true;
+      screen.classList.toggle('is-short', Boolean(shorts));
       screen.querySelector('h2').textContent = player.title;
       direct.href = link.href;
       screen.querySelector('iframe')?.remove();

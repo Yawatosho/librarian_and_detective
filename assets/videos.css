@@ -7,8 +7,8 @@
   letter-spacing:.015em; margin-bottom:clamp(16px,1.8vw,24px);
 }
 .videos .ribbon { background:#ed9266; }
-.film-pair {
-  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
+.film-grid {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
   max-width:1090px; margin-inline:auto;
 }
 .film { display:block; text-decoration:none; border-radius:14px; }
@@ -46,6 +46,13 @@
   min-width:min(290px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 20px);
   overflow:auto; overscroll-behavior:contain; box-shadow:0 20px 60px #10222942;
 }
+/* Shorts は縦長。横向きのスマホでも画面内で再生操作できる大きさにする。 */
+.video-screen.is-short {
+  --short-height:clamp(200px,min(calc(100dvh - 122px),calc((100vw - 24px) * 16 / 9)),620px);
+  width:max(min(240px,calc(100vw - 24px)),calc(var(--short-height) * 9 / 16));
+  min-width:0;
+}
+.video-screen.is-short iframe { height:var(--short-height); aspect-ratio:auto; }
 .video-screen::backdrop { background:rgba(17,35,39,.76); }
 .video-screen header { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:8px 12px 8px 18px; }
 .video-screen h2 { font-size:clamp(14px,2vw,19px); line-height:1.45; text-wrap:pretty; }
@@ -66,12 +73,12 @@ html:has(.video-screen[open]) { overflow:hidden; }
   .videos h2 { font-size:23px; }
   .edition:has(.videos) .nav { gap:clamp(9px,2.9vw,14px); white-space:nowrap; }
   .edition:has(.videos) .wordmark { width:min(42vw,198px); }
-  .film-pair { gap:16px; }
+  .film-grid { gap:16px; }
   .film-kind { margin:10px 0 2px; font-size:12px; }
   .film-still { border-radius:11px; }
 }
-@media (max-width:620px) {
-  .film-pair { grid-template-columns:1fr; gap:24px; max-width:480px; }
+@media (max-width:700px) {
+  .film-grid { grid-template-columns:1fr; gap:24px; max-width:480px; }
   .film-name { font-size:clamp(16px,4.55vw,20px); }
   .video-screen header { padding:6px 8px 6px 13px; }
 }
