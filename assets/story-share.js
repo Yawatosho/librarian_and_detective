@@ -21,5 +21,4 @@
     const text = new URL(link.href).searchParams.get('text');
     link.href = intent(text,document.querySelector('link[rel="canonical"]')?.href || location.href);
   }
-  window.comicShareIntent = intent;
 })();

@@ -33,8 +33,6 @@
     '<button type="button" class="comic-scale" title="等倍に戻す" aria-live="polite">100%</button>' +
     '<button type="button" class="comic-more" aria-label="拡大">' + icon('M5 12h14M12 5v14') + '</button></div>' +
     stepButton('next','次の話','M4 12h16m-7-7 7 7-7 7') + '</div>';
-  const share = document.querySelector('.foot .story-share')?.cloneNode(true);
-  if (share && window.comicShareIntent) panel.querySelector('.comic-close').before(share);
   document.body.append(panel);
 
   const get = selector => panel.querySelector('.comic-' + selector);
@@ -83,10 +81,6 @@
     index = i;
     get('number').textContent = '第' + item.number + '話';
     get('title').textContent = item.name;
-    if (share && window.comicShareIntent) {
-      share.href = window.comicShareIntent('『司書さんと探偵さん』 第' + item.number + '話「' + item.name + '」', item.url);
-      share.setAttribute('aria-label', '「' + item.name + '」をXで共有（投稿編集画面を開く）');
-    }
     get('error').hidden = true;
     get('error a').href = item.url;
     sheet.hidden = false;
