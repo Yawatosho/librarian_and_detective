@@ -1,0 +1,85 @@
+@charset "UTF-8";
+
+/* 巻末の映像は、漫画と同じく絵を先に見せる。 */
+.edition .videos { padding-block:clamp(28px,3.3vw,52px) 14px; }
+.videos h2 {
+  display:flex; align-items:center; gap:.4em; font-size:clamp(23px,2.1vw,35px);
+  letter-spacing:.015em; margin-bottom:clamp(16px,1.8vw,24px);
+}
+.videos .ribbon { background:#ed9266; }
+.film-pair {
+  display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
+  max-width:1090px; margin-inline:auto;
+}
+.film { display:block; text-decoration:none; border-radius:14px; }
+.film-still {
+  display:block; position:relative; overflow:hidden; aspect-ratio:16/9;
+  background:#f2e9da; border-radius:14px;
+}
+.film-still img { height:100%; width:100%; object-fit:cover; transition:scale .32s ease-out; }
+.film-play {
+  display:grid; place-items:center; position:absolute; bottom:6%; right:3.5%;
+  width:clamp(40px,4.5vw,55px); aspect-ratio:1; border-radius:50%;
+  background:#fffefaed; color:var(--sea); box-shadow:0 2px 10px #35201326;
+  transition:color .2s,background .2s;
+}
+.film-play svg { width:45%; height:auto; }
+.film-kind {
+  display:block; margin:13px 0 2px; color:var(--sea);
+  font-size:13px; letter-spacing:.04em; font-weight:600;
+}
+.film-name { display:block; font-weight:700; font-size:clamp(16px,1.45vw,22px); line-height:1.5; }
+.film:is(:hover,:focus-visible) .film-play { color:#fff; background:var(--sea); }
+.film:is(:hover,:focus-visible) img { scale:1.025; }
+.film:is(:hover,:focus-visible) .film-name { color:var(--sea); text-decoration:underline; }
+.watch-episode {
+  display:flex; width:max-content; max-width:95%; min-height:44px; align-items:center;
+  margin:12px auto 20px; padding:8px 16px; gap:7px; border-radius:28px;
+  background:#edf6f4; color:var(--sea); font-weight:600; font-size:14px; text-decoration:none;
+}
+.watch-episode:hover { background:#deefed; }
+.watch-episode svg,.comic-viewer .watch-episode svg { width:16px; height:16px; }
+.comic-stage .watch-episode { position:sticky; left:0; }
+.video-screen {
+  padding:0; border:0; border-radius:16px; background:var(--warm); color:var(--ink);
+  width:min(936px,calc(100vw - 24px),calc((100dvh - 148px) * 16 / 9));
+  min-width:min(290px,calc(100vw - 24px)); max-width:none; max-height:calc(100dvh - 20px);
+  overflow:auto; overscroll-behavior:contain; box-shadow:0 20px 60px #10222942;
+}
+.video-screen::backdrop { background:rgba(17,35,39,.76); }
+.video-screen header { display:flex; align-items:center; justify-content:space-between; gap:9px; padding:8px 12px 8px 18px; }
+.video-screen h2 { font-size:clamp(14px,2vw,19px); line-height:1.45; text-wrap:pretty; }
+.video-screen button {
+  display:grid; place-items:center; flex:none; background:#e8f2ef; color:var(--sea);
+  width:44px; height:44px; border:0; border-radius:50%;
+}
+.video-screen button:hover { background:#d9e9e5; }
+.video-screen iframe { display:block; border:none; background:#111; width:100%; aspect-ratio:16/9; }
+.video-screen a {
+  display:flex; align-items:center; gap:5px; width:max-content; margin:3px auto;
+  min-height:44px; color:var(--sea); font-size:14px; font-weight:600; text-decoration:none;
+}
+.video-screen a:hover { text-decoration:underline; }
+.video-screen :focus-visible { outline-offset:1px; }
+html:has(.video-screen[open]) { overflow:hidden; }
+@media (max-width:730px) {
+  .videos h2 { font-size:23px; }
+  .edition:has(.videos) .nav { gap:clamp(9px,2.9vw,14px); white-space:nowrap; }
+  .edition:has(.videos) .wordmark { width:min(42vw,198px); }
+  .film-pair { gap:16px; }
+  .film-kind { margin:10px 0 2px; font-size:12px; }
+  .film-still { border-radius:11px; }
+}
+@media (max-width:620px) {
+  .film-pair { grid-template-columns:1fr; gap:24px; max-width:480px; }
+  .film-name { font-size:clamp(16px,4.55vw,20px); }
+  .video-screen header { padding:6px 8px 6px 13px; }
+}
+@media (max-width:365px) {
+  .edition:has(.videos) .wordmark { width:39vw; }
+  .edition:has(.videos) .nav { gap:8px; }
+}
+@media (max-width:310px) {
+  .edition:has(.videos) .top { flex-wrap:wrap; justify-content:center; gap:0 12px; }
+  .edition:has(.videos) .wordmark { width:155px; }
+}
