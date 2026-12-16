@@ -205,7 +205,7 @@
 
 /* どの場面を引いても表紙の寸法を固定し、端の台詞まで残す。 */
 .edition .splash { aspect-ratio:1780/764; width:100%; }
-.edition .splash img[data-episode]:not([data-episode="63"]) { transform:none; }
+.edition .splash img[data-episode]:not([src$="/cover-smile.webp"]) { transform:none; }
 
 /* 紹介の見出しが狭いときにも、ゲームサイト名は一行で読めるように。 */
 .edition .together .duo-heading { flex-wrap:wrap; row-gap:0; }
