@@ -40,6 +40,11 @@ html.comic-viewing body { padding-right:var(--comic-gap,0); }
 }
 .comic-viewer .comic-close { background:#eef4f2; }
 .comic-close svg { width:23px; height:23px; }
+.comic-body { position:relative; display:flex; flex-direction:column; min-height:0; }
+.comic-body.is-empty .comic-stage { overflow:hidden; }
+.comic-body.is-empty .comic-stage::before {
+  content:""; display:block; width:100%; aspect-ratio:var(--comic-aspect,3/5);
+}
 .comic-stage {
   background:white; min-height:0; overflow:auto; overscroll-behavior:contain;
   touch-action:pan-x pan-y pinch-zoom; overflow-anchor:none; position:relative;
@@ -52,8 +57,29 @@ html.comic-viewing body { padding-right:var(--comic-gap,0); }
 .comic-viewer .comic-sheet.is-zoomed { cursor:zoom-out; }
 .comic-viewer .comic-sheet.is-zoomed:active { cursor:grabbing; }
 .comic-art { display:block; width:100%; height:auto; max-width:none; }
-.comic-error { padding:52px 18px; text-align:center; font-size:14px; }
-.comic-error a { display:block; margin-top:12px; color:var(--accent); font-weight:700; }
+.comic-loading, .comic-error {
+  position:absolute; inset-block-start:10px; inset-inline:10px;
+  width:fit-content; max-width:calc(100% - 20px); margin-inline:auto; z-index:1;
+  border:1px solid #d7e2dc; border-radius:12px; background:var(--sheet);
+  color:var(--ink,#243638); padding:9px 15px; box-shadow:0 3px 16px #21393518; text-align:center;
+  font-size:14px; line-height:1.45;
+}
+.comic-loading { display:flex; align-items:center; justify-content:center; gap:10px; pointer-events:none; }
+.comic-body.is-empty .comic-loading, .comic-body.is-empty .comic-error {
+  inset-block-start:50%; transform:translateY(-50%); box-shadow:none;
+}
+.comic-wait-mark {
+  flex:none; width:15px; height:15px; border:2px solid #c8d9d6;
+  border-inline-start-color:var(--accent); border-radius:50%; animation:comic-wait .9s linear infinite;
+}
+@keyframes comic-wait { to { transform:rotate(1turn); } }
+@media (prefers-reduced-motion:reduce) { .comic-wait-mark { animation:none; } }
+.comic-error-actions { display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:2px 15px; margin-top:4px; }
+.comic-error-actions a, .comic-viewer .comic-retry {
+  display:flex; align-items:center; justify-content:center; min-height:44px;
+  color:var(--accent); font-weight:700; text-underline-offset:.18em;
+}
+.comic-viewer .comic-retry { text-decoration:underline; }
 .comic-bar {
   display:grid; grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
   padding:13px 22px; gap:16px; border-top:1px solid #e5ebea;
