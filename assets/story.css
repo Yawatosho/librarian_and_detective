@@ -118,33 +118,18 @@
  .comic-head .comic-title { font-size:14px; }
 }
 
-/* 表紙の二段の題字を、原画を変更せず横一列に。 */
-.edition .wordmark { width:clamp(184px,17.3vw,242px); min-height:44px; flex:none; }
-.series-strip {
-  display:block; width:100%; aspect-ratio:1427/282; position:relative; overflow:hidden;
-  transition:transform .2s ease;
-}
-.series-strip img {
-  width:68.325%; height:auto; max-width:none; position:absolute; display:block;
-  top:-30.5%; left:-5.33%;
-  clip-path:polygon(8.21% 19.37%, 28.72% 15.25%, 31.28% 18.96%, 33.13% 19.09%, 34.87% 16.48%, 49.33% 13.87%, 51.28% 18.82%, 54.67% 21.29%, 54.26% 28.30%, 60.31% 28.98%, 63.59% 29.81%, 67.79% 29.81%, 70.67% 36.54%, 73.44% 37.77%, 72.92% 26.24%, 76.41% 24.59%, 78.77% 23.90%, 82.15% 27.47%, 86.36% 27.34%, 88.31% 33.93%, 83.28% 38.74%, 87.18% 39.01%, 86.67% 46.43%, 83.28% 48.08%, 68.31% 48.90%, 52.00% 48.63%, 51.49% 49.59%, 39.90% 49.45%, 36.10% 48.63%, 28.10% 48.76%, 25.33% 47.12%, 22.15% 46.98%, 12.41% 48.90%, 10.26% 34.75%, 8.21% 26.65%);
-}
-.series-strip img+img {
-  top:-113.48%; left:34.62%;
-  clip-path:polygon(29.03% 55.49%, 31.28% 53.30%, 31.69% 49.18%, 35.79% 48.76%, 38.67% 49.73%, 45.13% 49.59%, 50.77% 49.73%, 53.44% 52.61%, 55.18% 49.18%, 58.87% 48.76%, 61.85% 50.69%, 62.46% 54.12%, 63.18% 50.14%, 64.51% 48.90%, 72.41% 49.18%, 75.79% 51.24%, 76.31% 59.20%, 79.08% 58.10%, 79.08% 51.10%, 82.15% 48.35%, 88.00% 46.29%, 89.44% 43.41%, 94.36% 43.27%, 96.62% 68.96%, 92.62% 70.88%, 94.36% 78.71%, 90.46% 82.83%, 79.18% 81.87%, 77.44% 79.53%, 73.13% 82.55%, 68.82% 81.87%, 66.56% 81.59%, 60.82% 82.42%, 35.08% 82.42%, 29.44% 79.26%, 29.13% 74.18%, 30.05% 72.25%, 28.82% 64.70%, 30.97% 63.19%);
-}
-@media (hover:hover) {
-  .wordmark:hover .series-strip { transform:translateY(-1px); }
-}
+/* 題字は表紙だけに置き、上部のメニューは中央に揃える。 */
+.edition .top { justify-content:center; min-height:56px; }
+.edition .nav { gap:clamp(24px,4vw,60px); white-space:nowrap; }
+.edition .series { width:98%; }
 @media (max-width:730px) {
-  .edition .wordmark { width:min(48vw,198px); }
+  .edition .top { min-height:50px; }
+  .edition .nav { font-size:13px; gap:clamp(10px,4vw,24px); }
+  .edition .series { width:clamp(205px,64vw,290px); }
+  .edition .opening { padding:15px 0; }
 }
 @media (max-width:340px) {
-  .edition .wordmark { width:46vw; }
-}
-@media (max-width:299px) {
-  .edition .wordmark { width:40vw; }
-  .edition .nav { gap:5px; }
+  .edition .nav { font-size:12px; }
 }
 
 /* 巻末のしおりと署名。ブログへのリンクはひとつにまとめる。 */

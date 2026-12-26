@@ -74,8 +74,6 @@ html:has(.video-screen[open]) { overflow:hidden; }
 }
 @media (max-width:730px) {
   :is(.illustrations,.videos) h2 { font-size:23px; }
-  .edition:has(.videos) .nav { gap:clamp(9px,2.9vw,14px); white-space:nowrap; }
-  .edition:has(.videos) .wordmark { width:min(42vw,198px); }
   .film-grid { gap:16px; }
   .film-kind { margin:10px 0 2px; font-size:12px; }
   .film-still { border-radius:11px; }
@@ -100,7 +98,4 @@ html:has(.video-screen[open]) { overflow:hidden; }
 .illust-link:is(:hover,:focus-visible) span { background:var(--sea); color:white; }
 @media (max-width:560px) {
   .illust-grid { --columns:1; gap:20px; max-width:380px; }
-  .edition:has(.illustrations) .top { flex-direction:column; gap:0; padding-top:5px; }
-  .edition:has(.illustrations) .wordmark { width:min(60vw,205px); }
-  .edition:has(.illustrations) .nav { width:min(100%,380px); justify-content:space-between; gap:6px; font-size:13px; }
 }
