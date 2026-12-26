@@ -12,9 +12,9 @@
     });
   }
 
-  // JavaScriptなし、file: プレビュー、非対応ブラウザでは通常のYouTubeリンク。
+  // JavaScriptなし、非対応ブラウザでは通常のYouTubeリンク。
   const screen = document.createElement('dialog');
-  if (typeof screen.showModal !== 'function' || !/^https?:$/.test(location.protocol)) return;
+  if (typeof screen.showModal !== 'function') return;
   screen.className = 'video-screen';
   screen.setAttribute('aria-labelledby','film-title');
   screen.innerHTML = `

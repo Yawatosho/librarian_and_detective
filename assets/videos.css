@@ -1,14 +1,14 @@
 @charset "UTF-8";
 
 /* 巻末の映像は、漫画と同じく絵を先に見せる。 */
-.edition .videos { padding-block:clamp(28px,3.3vw,52px) 14px; }
-.videos h2 {
+.edition :is(.illustrations,.videos) { padding-block:clamp(28px,3.3vw,52px) 14px; }
+:is(.illustrations,.videos) h2 {
   display:flex; align-items:center; gap:.4em; font-size:clamp(23px,2.1vw,35px);
   letter-spacing:.015em; margin-bottom:clamp(16px,1.8vw,24px);
 }
 .videos .ribbon { background:#ed9266; }
-.film-grid {
-  display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
+.illust-grid,.film-grid {
+  display:grid; grid-template-columns:repeat(var(--columns,4),minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
   max-width:1090px; margin-inline:auto;
 }
 .film { display:block; text-decoration:none; border-radius:14px; }
@@ -28,7 +28,7 @@
   display:block; margin:13px 0 2px; color:var(--sea);
   font-size:13px; letter-spacing:.04em; font-weight:600;
 }
-.film-name { display:block; font-weight:700; font-size:clamp(16px,1.45vw,22px); line-height:1.5; }
+.film-name { display:block; font-weight:700; font-size:clamp(16px,1.45vw,22px); line-height:1.5; text-wrap:balance; }
 .film:is(:hover,:focus-visible) .film-play { color:#fff; background:var(--sea); }
 .film:is(:hover,:focus-visible) img { scale:1.025; }
 .film:is(:hover,:focus-visible) .film-name { color:var(--sea); text-decoration:underline; }
@@ -69,8 +69,11 @@
 .video-screen a:hover { text-decoration:underline; }
 .video-screen :focus-visible { outline-offset:1px; }
 html:has(.video-screen[open]) { overflow:hidden; }
+@media (max-width:1000px) {
+  .film-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
 @media (max-width:730px) {
-  .videos h2 { font-size:23px; }
+  :is(.illustrations,.videos) h2 { font-size:23px; }
   .edition:has(.videos) .nav { gap:clamp(9px,2.9vw,14px); white-space:nowrap; }
   .edition:has(.videos) .wordmark { width:min(42vw,198px); }
   .film-grid { gap:16px; }
@@ -82,11 +85,22 @@ html:has(.video-screen[open]) { overflow:hidden; }
   .film-name { font-size:clamp(16px,4.55vw,20px); }
   .video-screen header { padding:6px 8px 6px 13px; }
 }
-@media (max-width:365px) {
-  .edition:has(.videos) .wordmark { width:39vw; }
-  .edition:has(.videos) .nav { gap:8px; }
+.illustrations .ribbon { background:#53a499; }
+.illust-grid { --columns:3; }
+.illust-link {
+  position:relative; overflow:hidden; border-radius:14px; background:white; cursor:zoom-in;
+  box-shadow:0 0 0 1px #203f4614;
 }
-@media (max-width:310px) {
-  .edition:has(.videos) .top { flex-wrap:wrap; justify-content:center; gap:0 12px; }
-  .edition:has(.videos) .wordmark { width:155px; }
+.illust-link img { width:100%; height:auto; }
+.illust-link span {
+  display:grid; place-items:center; position:absolute; right:12px; bottom:12px;
+  width:40px; height:40px; border-radius:50%; background:#fffefaed;
+  color:var(--sea); box-shadow:0 2px 10px #35201326;
+}
+.illust-link:is(:hover,:focus-visible) span { background:var(--sea); color:white; }
+@media (max-width:560px) {
+  .illust-grid { --columns:1; gap:20px; max-width:380px; }
+  .edition:has(.illustrations) .top { flex-direction:column; gap:0; padding-top:5px; }
+  .edition:has(.illustrations) .wordmark { width:min(60vw,205px); }
+  .edition:has(.illustrations) .nav { width:min(100%,380px); justify-content:space-between; gap:6px; font-size:13px; }
 }

@@ -1,6 +1,6 @@
 (() => {
   'use strict';
-  const links = document.querySelectorAll('a.sheet-link');
+  const links = document.querySelectorAll('a.sheet-link, a.illust-link');
   const dialog = document.createElement('dialog');
   if (!links.length || typeof dialog.showModal !== 'function') return;
   const icon = d => '<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="' + d + '"/></svg>';
@@ -53,10 +53,14 @@
     origin = event.currentTarget;
     left = window.scrollX;
     top = window.scrollY;
-    const label = origin.dataset.character + 'の設定資料';
-    dialog.dataset.character = origin.dataset.character;
+    const illustration = origin.dataset.illustration;
+    const label = illustration || origin.dataset.character + 'の設定資料';
+    dialog.dataset.character = origin.dataset.character || '';
+    dialog.classList.toggle('is-illustration', Boolean(illustration));
+    stage.setAttribute('aria-label', illustration ? 'イラスト' : '設定画');
     get('title').textContent = label;
-    pic.alt = label + '。' + origin.dataset.detail;
+    pic.width = illustration ? 1024 : 1536;
+    pic.alt = illustration ? origin.querySelector('img').alt : label + '。' + origin.dataset.detail;
     pic.src = origin.href;
     resize(0);
     dialog.showModal();

@@ -84,3 +84,10 @@
   .sheet-head,.sheet-bar { padding:2px 7px 2px 12px; }
   .sheet-title { font-size:16px; }
 }
+
+/* 正方形のイラストも全体を表示してから拡大する。 */
+.character-viewer.is-illustration {
+  width:min(1024px,calc(100vw - 20px),max(180px,calc(100dvh - 160px)));
+}
+.is-illustration .sheet-title { font-size:clamp(14px,2vw,19px); text-wrap:balance; }
+.is-illustration .sheet-title::before { flex:none; }
