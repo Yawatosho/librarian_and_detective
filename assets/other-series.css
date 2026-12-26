@@ -22,3 +22,7 @@
   .other-links a:first-child { padding-inline:13px; }
   .edition .mast .nav { font-size:clamp(11px,3.1vw,13px); width:min(100%,460px); gap:4px; justify-content:space-between; }
 }
+.other-subtitle {
+  display:block; font:600 clamp(12px,1vw,15px)/1.6 "Hiragino Mincho ProN","Yu Mincho",serif;
+  color:#f1d7a5; letter-spacing:.12em; margin-bottom:5px;
+}
