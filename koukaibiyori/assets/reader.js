@@ -18,7 +18,7 @@
 
   function showNumber() {
     const last = spread ? Math.min(total,current+1) : current;
-    $('#number').textContent = (spread ? current+'–'+last : current) + ' / ' + total;
+    $('#number').textContent = (last > current ? current+'–'+last : current) + ' / ' + total;
     document.body.classList.toggle('at-end',last===total);
     slider.value = current;
     slider.setAttribute('aria-valuetext',$('#number').textContent+'ページ');
@@ -45,7 +45,7 @@
     document.body.classList.toggle('spread',spread);
     mode.querySelector('span').textContent = spread ? '縦読み' : '見開き';
     mode.setAttribute('aria-label',spread ? '縦読みに切り替え' : '見開きに切り替え');
-    slider.max = spread ? total-1 : total;
+    slider.max = spread && total % 2 === 0 ? total-1 : total;
     slider.step = spread ? 2 : 1;
     go(selected);
   }
