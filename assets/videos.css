@@ -8,7 +8,7 @@
 }
 .videos .ribbon { background:#ed9266; }
 .illust-grid,.film-grid {
-  display:grid; grid-template-columns:repeat(var(--columns,4),minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
+  display:grid; grid-template-columns:repeat(var(--columns,3),minmax(0,1fr)); gap:clamp(18px,2.2vw,32px);
   max-width:1090px; margin-inline:auto;
 }
 .film { display:block; text-decoration:none; border-radius:14px; }
@@ -84,7 +84,6 @@ html:has(.video-screen[open]) { overflow:hidden; }
   .video-screen header { padding:6px 8px 6px 13px; }
 }
 .illustrations .ribbon { background:#53a499; }
-.illust-grid { --columns:3; }
 .illust-link {
   position:relative; overflow:hidden; border-radius:14px; background:white; cursor:zoom-in;
   box-shadow:0 0 0 1px #203f4614;
