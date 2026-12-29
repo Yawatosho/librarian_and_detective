@@ -15,6 +15,7 @@
   if (page.origin !== location.origin || !publicHost(page.hostname) ||
       page.search || page.hash || page.username || page.password ||
       (location.pathname !== page.pathname &&
+       !(location.pathname.endsWith('/') && page.pathname === location.pathname + 'index.html') &&
        !(page.pathname.endsWith('/') && location.pathname === page.pathname + 'index.html'))) return;
 
   // 検索文字列やフラグメント、参照元の個別パスは使用しない。
@@ -50,7 +51,7 @@
           image.currentSrc !== src || !image.getClientRects().length) return;
       gtag('event','comic_open',{
         send_to:measurement, episode_number:number, episode_title:title,
-        episode_slug:slug, reader_source:source
+        episode_slug:path.includes('/koukaibiyori/') ? 'koukaibiyori-' + slug : slug, reader_source:source
       });
     };
     if (image.complete) queueMicrotask(ready);
@@ -58,7 +59,22 @@
   }
 
   const standalone = document.querySelector('.reader [data-episode-number]');
-  if (standalone) {
+  if (document.body.matches('.reader[data-id]') && page.pathname.includes('/koukaibiyori/episodes/')) {
+    const number = Number(document.body.dataset.id);
+    const title = document.querySelector('.reader h1')?.textContent.replace(/^\s*第\d+話/, '').trim();
+    const pending = new AbortController();
+    const observer = new IntersectionObserver(entries => {
+      const image = entries.find(entry => entry.isIntersecting && entry.target.naturalWidth)?.target;
+      if (!image) return;
+      pending.abort();
+      observer.disconnect();
+      watch(image, number, title, page.pathname, 'direct');
+    });
+    for (const image of document.querySelectorAll('.page img')) {
+      if (image.complete) observer.observe(image);
+      else image.addEventListener('load', () => observer.observe(image), {once:true, signal:pending.signal});
+    }
+  } else if (standalone) {
     const no = Number(standalone.textContent.match(/第(\d+)話/)?.[1]);
     watch(document.querySelector('.reader .strip img'), no,
       document.querySelector('.reader h1')?.textContent.trim(), page.pathname, 'direct');
