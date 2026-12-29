@@ -4,7 +4,7 @@
     try { return JSON.parse(localStorage.getItem(key)) || {}; }
     catch { return {}; }
   };
-  const count = {1:17, 2:11, 3:11};
+  const count = {1:17, 2:11, 3:11, 4:11};
   const valid = (id, n) => Number.isInteger(n) && n >= 1 && n <= count[id];
   window.bookmark = {
     get(id) {

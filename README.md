@@ -11,3 +11,7 @@
 - 「ふたりのこと」では、司書さんと探偵さんの設定資料もご覧いただけます。
 
 作者のブログ：[やわらか図書館学](https://yawatosho.hateblo.jp/)
+
+## ページ追加時の計測確認
+
+新規ページにも共通の assets/analytics.js を一度だけ読み込み、公開版の canonical を設定する。GA4（G-J6NS8CCNWN）の page_view と、漫画の画像表示時の comic_open を確認する。外伝は直近の各話をひな型にし、body の data-id、各話一覧、前後リンク、assets/site.js のページ数と読み込みバージョンを更新する。
